@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE LOTUS | MONOCHROME</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #000000; color: #ffffff; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .bw-border { border: 1px solid #333333; }
+        .bw-border-bright { border: 1px solid #ffffff; }
+        .hover-invert:hover { background-color: #ffffff; color: #000000; }
+        .input-black { background: #000000; border: 1px solid #333333; border-radius: 0px; }
+        .input-black:focus { border-color: #ffffff; outline: none; }
+
+        /* Анимация полоски загрузки */
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .progress-line { height: 2px; background: #ffffff; transition: width 0.4s ease; }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+<nav class="max-w-6xl mx-auto flex justify-between items-center mb-20">
+    <div class="text-2xl font-black tracking-tighter uppercase italic">White<span class="bg-white text-black px-1 ml-1">Lotus</span></div>
+    <div class="text-[10px] mono text-gray-500 hidden md:block uppercase tracking-[0.3em]">
+        Roblox Private Sector // 16.11.2025
+    </div>
+</nav>
+
+<main class="max-w-4xl mx-auto">
+
+    <div class="mb-24">
+        <h1 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-8">
+            ROBLOX<br>TRAFFIC<br>SYSTEM
+        </h1>
+        <p class="text-gray-500 max-w-md text-sm uppercase leading-relaxed font-bold">
+            Мануалы по профиту. Генераторы ссылок. Скрытие трафика.
+            Все, что нужно для доминирования в Roblox.
+        </p>
+    </div>
+
+    <section class="mb-32">
+        <div class="bw-border p-6 md:p-10 relative">
+            <div class="absolute -top-3 left-6 bg-black px-2 text-[10px] mono text-gray-400 uppercase tracking-widest">
+                Link_Encrypter_v3
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] mono text-gray-500 uppercase italic">> Enter Roblox Game URL</label>
+                    <input id="rbxUrl" type="text" placeholder="roblox.com/games/000000"
+                           class="input-black p-4 text-sm mono">
+                </div>
+
+                <button onclick="runBwSim()" class="w-full bw-border-bright py-4 text-sm font-black uppercase tracking-widest hover-invert transition duration-300">
+                    Generate Secure Link
+                </button>
+
+                <div id="bwConsole" class="hidden space-y-2 pt-4 border-t border-[#222]">
+                    <div id="bwLogs" class="mono text-[10px] text-gray-400"></div>
+                    <div class="w-full bg-[#111] h-[2px] mt-4">
+                        <div id="bwBar" class="progress-line" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-12 mb-32 items-start">
+        <div class="space-y-8">
+            <h2 class="text-3xl font-black uppercase">Что внутри:</h2>
+            <ul class="space-y-4 text-xs mono uppercase tracking-widest">
+                <li class="flex items-center gap-3"><span class="w-2 h-2 bg-white"></span> Мануалы по ск@my</li>
+                <li class="flex items-center gap-3"><span class="w-2 h-2 bg-white"></span> Генераторы ссылок</li>
+                <li class="flex items-center gap-3"><span class="w-2 h-2 bg-white"></span> Скрытие ссылок (Hide)</li>
+                <li class="flex items-center gap-3"><span class="w-2 h-2 bg-white"></span> Приватные чаты</li>
+            </ul>
+        </div>
+
+        <div class="bw-border p-8 text-center bg-white text-black">
+            <h3 class="text-sm font-black uppercase tracking-widest mb-6 italic">Access Ticket</h3>
+
+            <div class="space-y-2 mb-8 font-black text-2xl tracking-tighter uppercase">
+                <div>55.00 RUB</div>
+                <div>30.00 STARS</div>
+                <div>0.65 USDT</div>
+            </div>
+
+            <a href="https://t.me/WhiteLotuss_bot" class="block w-full bg-black text-white py-4 text-xs font-black uppercase tracking-widest hover:bg-gray-800 transition mb-4">
+                Buy in Telegram
+            </a>
+            <p class="text-[9px] font-bold uppercase opacity-50">Support: @WhiteLotuss_bot</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="max-w-6xl mx-auto border-t border-[#222] pt-8 pb-12 flex justify-between items-center">
+    <a href="https://t.me/whitelotosteams" class="text-[10px] mono text-gray-500 hover:text-white uppercase transition tracking-widest underline">@whitelotosteams</a>
+    <span class="text-[10px] mono text-gray-700 uppercase italic">Limited Edition // No Refunds</span>
+</footer>
+
+<script>
+    function runBwSim() {
+        const url = document.getElementById('rbxUrl').value;
+        const consoleBox = document.getElementById('bwConsole');
+        const logs = document.getElementById('bwLogs');
+        const bar = document.getElementById('bwBar');
+
+        if(!url) return;
+
+        consoleBox.classList.remove('hidden');
+        logs.innerHTML = '';
+        bar.style.width = '0%';
+
+        const commands = [
+            "> CONNECTION ESTABLISHED...",
+            "> BYPASSING ROBLOX FILTER...",
+            "> INJECTING METADATA...",
+            "> ENCRYPTING ENDPOINT...",
+            "> SUCCESS: LINK_OBFUSCATED"
+        ];
+
+        let i = 0;
+        const interval = setInterval(() => {
+            if(i < commands.length) {
+                const p = document.createElement('div');
+                p.innerText = commands[i];
+                logs.appendChild(p);
+                bar.style.width = ((i+1) / commands.length * 100) + '%';
+                i++;
+            } else {
+                clearInterval(interval);
+                setTimeout(() => {
+                    alert('Link ready. Purchase access to copy.');
+                }, 500);
+            }
+        }, 500);
+    }
+</script>
+</body>
+</html>
